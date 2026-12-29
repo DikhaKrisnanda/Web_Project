@@ -1,0 +1,119 @@
+const API_BASE_URL = 'http://127.0.0.1:8000/api';
+
+function clearAuthStorage() {
+  localStorage.removeItem('token');
+  localStorage.removeItem('userRole');
+  localStorage.removeItem('userName');
+}
+
+function showAlert(el, message, type = 'error') {
+  if (!el) return;
+  el.textContent = message;
+  el.className = `alert alert-${type}`;
+}
+
+function hideAlert(el) {
+  if (!el) return;
+  el.textContent = '';
+  el.className = 'alert hidden';
+}
+
+function clearFieldErrors(container = document) {
+  container.querySelectorAll('.field-error').forEach((el) => {
+    el.textContent = '';
+  });
+  container.querySelectorAll('.input-error').forEach((el) => {
+    el.classList.remove('input-error');
+  });
+}
+
+function renderFieldErrors(errors, container = document) {
+  if (!errors || typeof errors !== 'object') return;
+
+  Object.entries(errors).forEach(([field, messages]) => {
+    const text = Array.isArray(messages) ? messages[0] : String(messages);
+    const errorEl = container.querySelector(`[data-error-for="${field}"]`);
+    const inputEl = container.querySelector(`[name="${field}"]`);
+
+    if (errorEl) {
+      errorEl.textContent = text;
+    }
+    if (inputEl) {
+      inputEl.classList.add('input-error');
+    }
+  });
+}
+
+function escapeHtml(value) {
+  if (value === null || value === undefined) return '';
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+async function apiFetch(endpoint, options = {}) {
+  const token = localStorage.getItem('token');
+  const isFormData = options.body instanceof FormData;
+
+  const headers = {
+    Accept: 'application/json',
+    ...(options.headers || {}),
+  };
+
+  if (!isFormData && !headers['Content-Type']) {
+    headers['Content-Type'] = 'application/json';
+  }
+
+  if (token) {
+    headers['Authorization'] = `Bearer ${token}`;
+  }
+
+  let response;
+  try {
+    response = await fetch(`${API_BASE_URL}${endpoint}`, {
+      ...options,
+      headers,
+    });
+  } catch (networkError) {
+    const err = new Error('Tidak dapat terhubung ke server API. Pastikan backend Laravel sedang berjalan.');
+    err.status = 0;
+    err.errors = null;
+    throw err;
+  }
+
+  let data = null;
+  try {
+    data = await response.json();
+  } catch {
+    data = null;
+  }
+
+  const isLoginEndpoint = endpoint.startsWith('/auth/login');
+  const isLogoutEndpoint = endpoint.startsWith('/auth/logout');
+
+  if (response.status === 401 && !isLoginEndpoint && !isLogoutEndpoint) {
+    clearAuthStorage();
+    const expiredMessage = 'Sesi Anda telah berakhir. Silakan login kembali.';
+    sessionStorage.setItem('authNotice', expiredMessage);
+    alert(expiredMessage);
+    window.location.href = 'login.html';
+
+    const err = new Error(data?.message || expiredMessage);
+    err.status = 401;
+    err.errors = null;
+    throw err;
+  }
+
+  if (!response.ok) {
+    const err = new Error(data?.message || `Terjadi kesalahan (HTTP ${response.status}).`);
+    err.status = response.status;
+    err.errors = data?.errors || null;
+    err.data = data;
+    throw err;
+  }
+
+  return data;
+}

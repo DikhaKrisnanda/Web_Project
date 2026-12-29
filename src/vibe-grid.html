@@ -306,8 +306,8 @@
         </p>
 
         <div class="pt-2 flex gap-3">
-          <button type="button"
-            class="flex-1 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-pink-600 hover:opacity-95 text-white font-bold text-xs shadow-lg transition-all flex items-center justify-center gap-2">
+          <button id="modalPlayBtn" type="button"
+            class="flex-1 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-pink-600 hover:opacity-95 text-white font-bold text-xs shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer">
             <i class="fa-solid fa-play"></i>
             <span>Mulai Nonton / Baca Sekarang</span>
           </button>
@@ -762,6 +762,19 @@
       modalGenres.innerHTML = item.genres.map(g => `
         <span class="text-xs px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">${g}</span>
       `).join('');
+
+      const modalPlayBtn = document.getElementById('modalPlayBtn');
+      if (modalPlayBtn) {
+        const typeLower = String(item.type || '').toLowerCase();
+        const targetPage = typeLower.includes('manga')
+          ? './Content/manga.html'
+          : typeLower.includes('drama')
+            ? './Content/drama.html'
+            : './Content/anime.html';
+        modalPlayBtn.onclick = () => {
+          window.location.href = targetPage;
+        };
+      }
 
       detailModal.classList.remove('hidden');
     }

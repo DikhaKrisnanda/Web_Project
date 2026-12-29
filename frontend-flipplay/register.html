@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Akun - FlipPlay</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="brand">FlipPlay</a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="login.html" class="nav-link">Login</a>
+        <a href="register.html" class="nav-link active">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-wrapper">
+    <div class="auth-card">
+      <h1 class="auth-title">Buat Akun FlipPlay</h1>
+      <p class="auth-subtitle">Daftar sebagai pengguna baru untuk mulai menggunakan FlipPlay.</p>
+
+      <div id="registerAlert" class="alert hidden" role="alert"></div>
+
+      <form id="registerForm" novalidate>
+        <div class="form-group">
+          <label for="name">Nama Lengkap</label>
+          <input type="text" id="name" name="name" placeholder="Masukkan nama lengkap" autocomplete="name" required>
+          <p class="field-error" data-error-for="name"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="contoh@email.com" autocomplete="email" required>
+          <p class="field-error" data-error-for="email"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Minimal 8 karakter" autocomplete="new-password" required>
+          <p class="field-error" data-error-for="password"></p>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="registerBtn" class="btn btn-primary btn-block">Daftar</button>
+        </div>
+      </form>
+
+      <p class="auth-footer">
+        Sudah punya akun? <a href="login.html">Login di sini</a>
+      </p>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>

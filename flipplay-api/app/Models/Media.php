@@ -14,6 +14,7 @@ class Media extends Model
         'type',
         'genre',
         'description',
+        'thumbnail',
     ];
 
     /**

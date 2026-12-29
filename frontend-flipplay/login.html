@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - FlipPlay</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="brand">FlipPlay</a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="login.html" class="nav-link active">Login</a>
+        <a href="register.html" class="nav-link">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-wrapper">
+    <div class="auth-card">
+      <h1 class="auth-title">Login FlipPlay</h1>
+      <p class="auth-subtitle">Masuk menggunakan email dan password akun Anda.</p>
+
+      <div id="loginAlert" class="alert hidden" role="alert"></div>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="contoh@email.com" autocomplete="email" required>
+          <p class="field-error" data-error-for="email"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Masukkan password" autocomplete="current-password" required>
+          <p class="field-error" data-error-for="password"></p>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="loginBtn" class="btn btn-primary btn-block">Login</button>
+        </div>
+      </form>
+
+      <p class="auth-footer">
+        Belum punya akun? <a href="register.html">Daftar sekarang</a>
+      </p>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

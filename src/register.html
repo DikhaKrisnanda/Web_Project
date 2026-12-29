@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Akun - FlipPlay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="./output.css">
+</head>
+<body class="bg-[#0B0F19] text-slate-100 font-sans antialiased selection:bg-indigo-600 selection:text-white min-h-screen flex flex-col">
+
+  <header class="bg-[#0B0F19]/85 backdrop-blur-md border-b border-[#1F293D]">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="./index.html" class="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded-lg p-1">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-pink-500 flex items-center justify-center shadow-lg shadow-indigo-500/30 group-hover:scale-105 transition-transform duration-300">
+          <i class="fa-solid fa-play text-white text-sm ml-0.5"></i>
+        </div>
+        <div>
+          <span class="text-2xl font-extrabold tracking-tight text-white flex items-center">
+            Flip<span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-pink-500">Play</span>
+          </span>
+          <span class="hidden sm:block text-[10px] uppercase tracking-wider text-slate-400 font-medium -mt-1">Stream & Read</span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-3">
+        <a href="./index.html" class="text-sm font-medium text-slate-300 hover:text-white px-3 py-2 rounded-lg hover:bg-slate-800/60 transition-colors">
+          Beranda
+        </a>
+        <a href="./login.html" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-800/80 hover:bg-slate-700 text-slate-100 border border-[#1F293D] transition-colors">
+          Masuk
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-1 flex items-center justify-center px-4 py-12 relative overflow-hidden">
+    <div class="absolute top-10 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-gradient-to-tr from-indigo-600/20 to-pink-500/15 blur-[120px] rounded-full pointer-events-none -z-10"></div>
+
+    <div class="w-full max-w-md bg-[#111827] border border-[#1F293D] rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6">
+      <div class="text-center space-y-1.5">
+        <h1 class="text-2xl font-bold text-white">Daftar Akun FlipPlay</h1>
+        <p class="text-sm text-slate-400">Buat akun gratis untuk mengakses fitur penuh FlipPlay.</p>
+      </div>
+
+      <div id="registerAlert" class="hidden" role="alert"></div>
+
+      <form id="registerForm" class="space-y-4" novalidate>
+        <div>
+          <label for="name" class="block text-sm font-medium text-slate-300 mb-1.5">Nama Lengkap</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Masukkan nama lengkap"
+            autocomplete="name"
+            class="w-full px-4 py-2.5 bg-[#0B0F19] border border-[#1F293D] focus:border-indigo-500 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 transition-all"
+            required
+          >
+          <p class="text-xs text-rose-400 mt-1 hidden" data-error-for="name"></p>
+        </div>
+
+        <div>
+          <label for="email" class="block text-sm font-medium text-slate-300 mb-1.5">Email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="nama@email.com"
+            autocomplete="email"
+            class="w-full px-4 py-2.5 bg-[#0B0F19] border border-[#1F293D] focus:border-indigo-500 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 transition-all"
+            required
+          >
+          <p class="text-xs text-rose-400 mt-1 hidden" data-error-for="email"></p>
+        </div>
+
+        <div>
+          <label for="password" class="block text-sm font-medium text-slate-300 mb-1.5">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Minimal 8 karakter"
+            autocomplete="new-password"
+            class="w-full px-4 py-2.5 bg-[#0B0F19] border border-[#1F293D] focus:border-indigo-500 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 transition-all"
+            required
+          >
+          <p class="text-xs text-rose-400 mt-1 hidden" data-error-for="password"></p>
+        </div>
+
+        <div>
+          <label for="password_confirmation" class="block text-sm font-medium text-slate-300 mb-1.5">Konfirmasi Password</label>
+          <input
+            type="password"
+            id="password_confirmation"
+            name="password_confirmation"
+            placeholder="Ulangi password"
+            autocomplete="new-password"
+            class="w-full px-4 py-2.5 bg-[#0B0F19] border border-[#1F293D] focus:border-indigo-500 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 transition-all"
+            required
+          >
+          <p class="text-xs text-rose-400 mt-1 hidden" data-error-for="password_confirmation"></p>
+        </div>
+
+        <button
+          type="submit"
+          id="registerBtn"
+          class="w-full py-2.5 px-4 rounded-xl text-sm font-semibold bg-gradient-to-r from-indigo-600 via-indigo-500 to-pink-500 hover:opacity-95 text-white shadow-lg shadow-indigo-500/25 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+        >
+          <i id="registerBtnIcon" class="fa-solid fa-user-plus text-xs"></i>
+          <span id="registerBtnText">Daftar Sekarang</span>
+        </button>
+      </form>
+
+      <p class="text-sm text-slate-400 text-center">
+        Sudah punya akun?
+        <a href="./login.html" class="text-indigo-400 hover:text-indigo-300 font-semibold">Masuk di sini</a>
+      </p>
+    </div>
+  </main>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/register.js"></script>
+</body>
+</html>

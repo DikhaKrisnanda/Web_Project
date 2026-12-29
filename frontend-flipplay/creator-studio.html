@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creator Studio - FlipPlay</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="brand">FlipPlay</a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="creator-studio.html" class="nav-link active">Creator Studio</a>
+        <span id="userInfo" class="user-info"></span>
+        <button type="button" id="logoutBtn" class="btn btn-secondary btn-sm">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container hidden" id="studioContent">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Creator Studio</h1>
+        <p class="page-subtitle">Kelola konten FlipPlay (tambah, ubah, upload cover, dan hapus media).</p>
+      </div>
+    </div>
+
+    <div id="studioAlert" class="alert hidden" role="alert"></div>
+
+    <!-- Form Create / Edit -->
+    <section class="card">
+      <h2 id="formHeading" class="section-heading">Tambah Konten Baru</h2>
+
+      <form id="mediaForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="title">Judul Media</label>
+            <input type="text" id="title" name="title" placeholder="Contoh: Naruto Shippuden" required>
+            <p class="field-error" data-error-for="title"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="type">Tipe Media</label>
+            <select id="type" name="type" required>
+              <option value="">-- Pilih Tipe --</option>
+              <option value="anime">anime</option>
+              <option value="drama">drama</option>
+              <option value="manga">manga</option>
+              <option value="light-novel">light-novel</option>
+              <option value="movie">movie</option>
+              <option value="series">series</option>
+            </select>
+            <p class="field-error" data-error-for="type"></p>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="genre">Genre</label>
+            <input type="text" id="genre" name="genre" placeholder="Contoh: Action" required>
+            <p class="field-error" data-error-for="genre"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="thumbnail">Thumbnail / Cover (Opsional)</label>
+            <input type="file" id="thumbnail" name="thumbnail" accept="image/jpeg,image/png,image/webp">
+            <p class="form-hint">Format: jpg, jpeg, png, webp (maks. 2 MB).</p>
+            <div id="currentThumbPreview" class="edit-preview hidden"></div>
+            <p class="field-error" data-error-for="thumbnail"></p>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Deskripsi (Opsional)</label>
+          <textarea id="description" name="description" placeholder="Tuliskan ringkasan singkat konten..."></textarea>
+          <p class="field-error" data-error-for="description"></p>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="submitMediaBtn" class="btn btn-primary">Tambah Konten</button>
+          <button type="button" id="cancelEditBtn" class="btn btn-secondary hidden">Batal Edit</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Tabel Daftar Konten -->
+    <section class="card section-gap">
+      <div class="page-header" style="margin-bottom: 12px;">
+        <h2 class="section-heading" style="margin-bottom: 0;">Daftar Konten</h2>
+        <button type="button" id="refreshBtn" class="btn btn-secondary btn-sm">Muat Ulang</button>
+      </div>
+
+      <div id="tableLoading" class="state-box">
+        <span class="spinner"></span>
+        <span>Memuat data konten...</span>
+      </div>
+
+      <div id="tableEmpty" class="state-box hidden">
+        Belum ada konten media di database.
+      </div>
+
+      <div id="tableWrapper" class="table-wrapper hidden">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Cover</th>
+              <th>Judul</th>
+              <th>Tipe</th>
+              <th>Genre</th>
+              <th>Deskripsi</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="mediaTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/creator-studio.js"></script>
+</body>
+</html>

@@ -17,94 +17,130 @@
 <body class="bg-[#0B0F19] text-slate-100 font-sans antialiased selection:bg-indigo-600 selection:text-white">
 
   
-  <header class="fixed top-0 left-0 right-0 z-50 bg-[#0B0F19]/85 backdrop-blur-md border-b border-[#1F293D] transition-all duration-300">
-    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between" aria-label="Navigasi Utama FlipPlay">
+  <header class="fixed top-0 left-0 right-0 z-50 bg-[#0B0F19]/90 backdrop-blur-md border-b border-[#1F293D] transition-all duration-300">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4" aria-label="Navigasi Utama FlipPlay">
       
-      
-      <a href="#hero" class="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded-lg p-1">
+      <a href="#hero" class="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded-lg p-1 flex-shrink-0">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-pink-500 flex items-center justify-center shadow-lg shadow-indigo-500/30 group-hover:scale-105 transition-transform duration-300">
           <i class="fa-solid fa-play text-white text-sm ml-0.5"></i>
         </div>
         <div>
-          <span class="text-2xl font-extrabold tracking-tight text-white flex items-center">
+          <span class="text-2xl font-extrabold tracking-tight text-white flex items-center whitespace-nowrap">
             Flip<span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-pink-500">Play</span>
           </span>
-          <span class="hidden sm:block text-[10px] uppercase tracking-wider text-slate-400 font-medium -mt-1">Stream & Read</span>
+          <span class="hidden sm:block text-[10px] uppercase tracking-wider text-slate-400 font-medium -mt-1 whitespace-nowrap">Stream &amp; Read</span>
         </div>
       </a>
 
-      
-      <ul class="hidden md:flex items-center space-x-1 lg:space-x-2 text-sm font-medium text-slate-300">
+      <ul class="hidden lg:flex items-center gap-1 text-sm font-medium text-slate-300 whitespace-nowrap">
         <li>
           <a href="#hero" class="px-3 py-2 rounded-lg hover:text-white hover:bg-slate-800/60 transition-colors">Beranda</a>
-        </li>
-        <li>
-          <a href="./vibe-grid.html" class="px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/60 transition-colors flex items-center gap-1.5 font-medium">
-            <i class="fa-solid fa-sparkles text-indigo-400 text-xs"></i>
-            <span>The Vibe Grid</span>
-          </a>
         </li>
         <li>
           <a href="#katalog" class="px-3 py-2 rounded-lg hover:text-white hover:bg-slate-800/60 transition-colors">Katalog</a>
         </li>
         <li>
-          <a href="./Content/anime.html" class="px-3 py-2 rounded-lg hover:text-white hover:bg-slate-800/60 transition-colors flex items-center gap-1.5">
-            <i class="fa-solid fa-tv text-pink-400 text-xs"></i>
-            <span>Anime</span>
+          <a href="./vibe-grid.html" class="px-3 py-2 rounded-lg hover:text-white hover:bg-slate-800/60 transition-colors inline-flex items-center gap-1.5">
+            <i class="fa-solid fa-bolt text-indigo-400 text-xs"></i>
+            <span>The Vibe Grid</span>
           </a>
         </li>
-        <li>
-          <a href="./Content/manga.html" class="px-3 py-2 rounded-lg hover:text-white hover:bg-slate-800/60 transition-colors flex items-center gap-1.5">
-            <i class="fa-solid fa-book-open text-cyan-400 text-xs"></i>
-            <span>Manga</span>
-          </a>
-        </li>
-        <li>
-          <a href="./Content/drama.html" class="px-3 py-2 rounded-lg hover:text-white hover:bg-slate-800/60 transition-colors flex items-center gap-1.5">
-            <i class="fa-solid fa-film text-amber-400 text-xs"></i>
-            <span>Drama</span>
-          </a>
-        </li>
-        <li>
-          <a href="./Content/light-novel.html" class="px-3 py-2 rounded-lg hover:text-white hover:bg-slate-800/60 transition-colors flex items-center gap-1.5">
-            <i class="fa-solid fa-feather text-indigo-400 text-xs"></i>
-            <span>Light Novel</span>
-          </a>
+        <li class="relative">
+          <button id="kategoriDropdownBtn" type="button" aria-expanded="false" aria-haspopup="true"
+            class="px-3 py-2 rounded-lg hover:text-white hover:bg-slate-800/60 transition-colors inline-flex items-center gap-1.5 cursor-pointer">
+            <span>Kategori</span>
+            <i id="kategoriDropdownIcon" class="fa-solid fa-chevron-down text-[10px] text-slate-400 transition-transform duration-200"></i>
+          </button>
+          <div id="kategoriDropdownMenu" class="hidden absolute left-0 top-full mt-2 w-52 bg-[#111827] border border-[#1F293D] rounded-xl shadow-2xl p-1.5 z-50">
+            <a href="./Content/anime.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-slate-300 hover:text-white hover:bg-slate-800/80 transition-colors">
+              <i class="fa-solid fa-tv text-pink-400 w-4 text-center text-xs"></i>
+              <span>Anime</span>
+            </a>
+            <a href="./Content/manga.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-slate-300 hover:text-white hover:bg-slate-800/80 transition-colors">
+              <i class="fa-solid fa-book-open text-cyan-400 w-4 text-center text-xs"></i>
+              <span>Manga</span>
+            </a>
+            <a href="./Content/drama.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-slate-300 hover:text-white hover:bg-slate-800/80 transition-colors">
+              <i class="fa-solid fa-film text-amber-400 w-4 text-center text-xs"></i>
+              <span>Drama</span>
+            </a>
+            <a href="./Content/light-novel.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-slate-300 hover:text-white hover:bg-slate-800/80 transition-colors">
+              <i class="fa-solid fa-feather text-indigo-400 w-4 text-center text-xs"></i>
+              <span>Light Novel</span>
+            </a>
+          </div>
         </li>
         <li>
           <a href="#kontak" class="px-3 py-2 rounded-lg hover:text-white hover:bg-slate-800/60 transition-colors">Kontak</a>
         </li>
+        <li id="navCreatorStudioItem" class="hidden">
+          <a href="./creator-studio.html" class="px-3 py-2 rounded-lg bg-pink-500/15 text-pink-300 hover:text-white hover:bg-pink-500/25 border border-pink-500/30 transition-colors inline-flex items-center gap-1.5 font-semibold whitespace-nowrap">
+            <i class="fa-solid fa-wand-magic-sparkles text-pink-400 text-xs"></i>
+            <span>Creator Studio</span>
+          </a>
+        </li>
       </ul>
 
-      
-      <div class="hidden lg:flex items-center gap-3">
-        <a href="#kontak" class="text-sm font-semibold text-slate-300 hover:text-white px-3 py-2 transition-colors">
-          Masuk
-        </a>
-        <a href="#katalog" class="px-4 py-2 rounded-xl text-sm font-medium bg-gradient-to-r from-indigo-600 via-indigo-500 to-pink-500 hover:opacity-95 text-white shadow-lg shadow-indigo-500/25 transition-all">
-          Coba Gratis
-        </a>
+      <div class="hidden lg:flex items-center gap-2.5 flex-shrink-0 whitespace-nowrap">
+        <div id="navGuestActions" class="flex items-center gap-2.5">
+          <a href="./login.html" class="text-sm font-semibold text-slate-300 hover:text-white px-3 py-2 rounded-lg hover:bg-slate-800/60 transition-colors">
+            Masuk
+          </a>
+          <a href="./register.html" class="px-4 py-2 rounded-xl text-sm font-semibold bg-gradient-to-r from-indigo-600 via-indigo-500 to-pink-500 hover:opacity-95 text-white shadow-lg shadow-indigo-500/25 transition-all">
+            Coba Gratis
+          </a>
+        </div>
+
+        <div id="navUserActions" class="hidden flex items-center gap-2.5">
+          <button type="button" id="navCollectionBtn" title="Koleksi Saya" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-indigo-300 hover:text-white bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/25 transition-colors cursor-pointer">
+            <i class="fa-solid fa-bookmark text-[11px]"></i>
+            <span>Koleksi</span>
+          </button>
+          <div id="navUserLabel" class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-slate-900/70 border border-[#1F293D]"></div>
+          <button type="button" id="navLogoutBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:text-white bg-slate-800/80 hover:bg-rose-600/90 border border-slate-700 hover:border-rose-500/50 transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
+            <i class="fa-solid fa-right-from-bracket text-[11px]"></i>
+            <span>Logout</span>
+          </button>
+        </div>
       </div>
 
-      
-      <button id="mobileMenuBtn" type="button" class="md:hidden p-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" aria-label="Menu Navigasi">
+      <button id="mobileMenuBtn" type="button" class="lg:hidden p-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer" aria-label="Menu Navigasi">
         <i id="menuIcon" class="fa-solid fa-bars text-xl"></i>
       </button>
 
     </nav>
 
-    
-    <div id="mobileMenu" class="hidden md:hidden border-t border-[#1F293D] bg-[#0B0F19]/95 backdrop-blur-xl px-4 pt-3 pb-6 space-y-2">
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-[#1F293D] bg-[#0B0F19]/95 backdrop-blur-xl px-4 pt-3 pb-6 space-y-2">
       <ul class="space-y-1 text-base font-medium text-slate-300">
         <li><a href="#hero" class="mobile-link block px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white">Beranda</a></li>
-        <li><a href="./vibe-grid.html" class="mobile-link block px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white text-indigo-300 font-medium"><i class="fa-solid fa-sparkles text-indigo-400 mr-2"></i>The Vibe Grid</a></li>
-        <li><a href="#katalog" class="mobile-link block px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white">Katalog Ringkas</a></li>
+        <li><a href="#katalog" class="mobile-link block px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white">Katalog Media</a></li>
+        <li><a href="./vibe-grid.html" class="mobile-link block px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white text-indigo-300 font-medium"><i class="fa-solid fa-bolt text-indigo-400 mr-2"></i>The Vibe Grid</a></li>
         <li><a href="./Content/anime.html" class="mobile-link block px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white text-pink-400 font-semibold"><i class="fa-solid fa-tv mr-2"></i>Katalog Anime</a></li>
         <li><a href="./Content/manga.html" class="mobile-link block px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white text-cyan-400 font-semibold"><i class="fa-solid fa-book-open mr-2"></i>Katalog Manga</a></li>
         <li><a href="./Content/drama.html" class="mobile-link block px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white text-amber-400 font-semibold"><i class="fa-solid fa-film mr-2"></i>Katalog Drama</a></li>
         <li><a href="./Content/light-novel.html" class="mobile-link block px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white text-indigo-400 font-semibold"><i class="fa-solid fa-feather mr-2"></i>Katalog Light Novel</a></li>
         <li><a href="#kontak" class="mobile-link block px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white">Hubungi Kami</a></li>
+        <li id="mobileCreatorStudioItem" class="hidden"><a href="./creator-studio.html" class="mobile-link block px-3 py-2.5 rounded-lg bg-pink-500/15 text-pink-300 font-semibold border border-pink-500/30"><i class="fa-solid fa-wand-magic-sparkles text-pink-400 mr-2"></i>Creator Studio</a></li>
       </ul>
+      <div class="pt-3 border-t border-[#1F293D] space-y-2.5">
+        <div id="mobileGuestActions" class="flex items-center gap-2">
+          <a href="./login.html" class="flex-1 text-center px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-200 bg-slate-800/80 hover:bg-slate-800 border border-slate-700 transition-colors">Masuk</a>
+          <a href="./register.html" class="flex-1 text-center px-3 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 via-indigo-500 to-pink-500 hover:opacity-95 transition-all">Coba Gratis</a>
+        </div>
+        <div id="mobileUserActions" class="hidden space-y-2">
+          <div class="flex items-center justify-between gap-3">
+            <div id="mobileUserLabel" class="flex items-center gap-2 min-w-0"></div>
+            <button type="button" id="mobileLogoutBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium text-white bg-rose-600/90 hover:bg-rose-500 transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
+              <i class="fa-solid fa-right-from-bracket text-xs"></i>
+              <span>Logout</span>
+            </button>
+          </div>
+          <button type="button" id="mobileCollectionBtn" class="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold text-indigo-300 bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/30 transition-colors cursor-pointer">
+            <i class="fa-solid fa-bookmark text-xs"></i>
+            <span>Koleksi Saya</span>
+          </button>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -141,7 +177,7 @@
             <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
               <a href="./vibe-grid.html" class="w-full sm:w-auto px-7 py-3.5 rounded-xl font-bold text-white bg-gradient-to-r from-indigo-600 via-pink-600 to-amber-500 hover:opacity-95 shadow-lg shadow-indigo-500/25 transition-all flex items-center justify-center gap-2">
                 <i class="fa-solid fa-bolt text-amber-300"></i>
-                <span>Buka The Vibe Grid (Modul 2)</span>
+                <span>Buka The Vibe Grid</span>
               </a>
               <a href="#katalog" class="w-full sm:w-auto px-6 py-3.5 rounded-xl font-semibold text-slate-300 bg-[#111827] border border-[#1F293D] hover:bg-slate-800 hover:text-white transition-all flex items-center justify-center gap-2">
                 <i class="fa-solid fa-layer-group text-indigo-400"></i>
@@ -233,6 +269,58 @@
             Klik kategori di bawah untuk membuka halaman katalog lengkap yang telah dipisahkan ke dalam modul khusus.
           </p>
         </header>
+
+        <!-- Live API Catalog (Synced with Creator Studio) -->
+        <div id="liveCatalogSection" class="mb-16">
+          <div class="bg-[#111827]/70 border border-[#1F293D] rounded-2xl p-5 sm:p-6 space-y-5">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-2.5 flex-wrap">
+                  <h3 class="text-xl sm:text-2xl font-bold text-white">Katalog Media Terbaru</h3>
+                  <span id="homeMediaCount" class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/25">Memuat...</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1">Data otomatis terhubung dengan backend &amp; Creator Studio FlipPlay.</p>
+              </div>
+
+              <div class="flex items-center gap-2 flex-wrap">
+                <a href="./creator-studio.html" id="homeCreatorLink" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-pink-300 hover:text-white bg-pink-500/15 hover:bg-pink-500/25 border border-pink-500/30 transition-colors">
+                  <i class="fa-solid fa-plus text-[11px]"></i>
+                  <span>Kelola di Creator Studio</span>
+                </a>
+                <button type="button" id="homeRefreshBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:text-white bg-slate-800/80 hover:bg-slate-700 border border-slate-700 transition-colors cursor-pointer">
+                  <i class="fa-solid fa-arrows-rotate text-[11px]"></i>
+                  <span>Muat Ulang</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-4 border-t border-slate-800/80">
+              <form id="homeSearchForm" class="flex items-center gap-2 flex-1 max-w-md">
+                <div class="relative flex-1 min-w-0">
+                  <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-xs pointer-events-none"></i>
+                  <input type="text" id="homeSearchInput" placeholder="Cari judul media..." class="w-full pl-9 pr-3 py-2 bg-[#0B0F19] border border-[#1F293D] focus:border-indigo-500 rounded-xl text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 transition-all">
+                </div>
+                <button type="submit" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors cursor-pointer">Cari</button>
+                <button type="button" id="homeResetSearchBtn" class="hidden px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-colors cursor-pointer">Reset</button>
+              </form>
+
+              <div id="homeTypeFilters" class="flex items-center gap-1.5 flex-wrap"></div>
+            </div>
+
+            <div id="homeCatalogAlert" class="hidden" role="alert"></div>
+
+            <div id="homeCatalogLoading" class="py-12 text-center text-sm text-slate-400">
+              <i class="fa-solid fa-spinner fa-spin mr-2 text-indigo-400"></i>
+              Memuat katalog media terbaru...
+            </div>
+
+            <div id="homeCatalogEmpty" class="hidden py-12 text-center text-sm text-slate-400 bg-[#0B0F19]/60 border border-[#1F293D] rounded-xl">
+              Belum ada data media yang tersedia.
+            </div>
+
+            <div id="homeMediaGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+          </div>
+        </div>
 
         <!-- Category Navigator Cards (4 Pillar Cards) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
@@ -434,7 +522,7 @@
             </p>
 
             <div class="space-y-4 pt-2">
-              <div class="flex items-center gap-4 p-4 rounded-2xl bg-[#111827] border border-[#1F293D]">
+              <a href="mailto:support@flipplay.app" class="flex items-center gap-4 p-4 rounded-2xl bg-[#111827] border border-[#1F293D] hover:border-indigo-500/50 transition-colors">
                 <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-lg">
                   <i class="fa-solid fa-envelope"></i>
                 </div>
@@ -442,9 +530,9 @@
                   <h4 class="text-xs text-slate-400">Email Dukungan</h4>
                   <p class="text-sm font-semibold text-white">support@flipplay.app</p>
                 </div>
-              </div>
+              </a>
 
-              <div class="flex items-center gap-4 p-4 rounded-2xl bg-[#111827] border border-[#1F293D]">
+              <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-2xl bg-[#111827] border border-[#1F293D] hover:border-cyan-500/50 transition-colors">
                 <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center text-lg">
                   <i class="fa-brands fa-discord"></i>
                 </div>
@@ -452,7 +540,7 @@
                   <h4 class="text-xs text-slate-400">Komunitas Discord</h4>
                   <p class="text-sm font-semibold text-white">discord.gg/flipplay</p>
                 </div>
-              </div>
+              </a>
             </div>
           </aside>
 
@@ -649,9 +737,9 @@
         <div>
           <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-3">Media Sosial</h4>
           <div class="flex items-center gap-3">
-            <a href="#" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-indigo-600 hover:text-white flex items-center justify-center text-slate-300 transition-colors"><i class="fa-brands fa-x-twitter text-xs"></i></a>
-            <a href="#" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-indigo-600 hover:text-white flex items-center justify-center text-slate-300 transition-colors"><i class="fa-brands fa-instagram text-xs"></i></a>
-            <a href="#" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-indigo-600 hover:text-white flex items-center justify-center text-slate-300 transition-colors"><i class="fa-brands fa-discord text-xs"></i></a>
+            <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X Twitter" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-indigo-600 hover:text-white flex items-center justify-center text-slate-300 transition-colors"><i class="fa-brands fa-x-twitter text-xs"></i></a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-indigo-600 hover:text-white flex items-center justify-center text-slate-300 transition-colors"><i class="fa-brands fa-instagram text-xs"></i></a>
+            <a href="https://discord.com" target="_blank" rel="noopener noreferrer" aria-label="Discord" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-indigo-600 hover:text-white flex items-center justify-center text-slate-300 transition-colors"><i class="fa-brands fa-discord text-xs"></i></a>
           </div>
         </div>
 
@@ -904,5 +992,75 @@
       });
     }
   </script>
+  <!-- Detail Media Modal -->
+  <div id="homeDetailModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-[#111827] border border-[#1F293D] rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl relative">
+      <button type="button" id="homeCloseDetailBtn" aria-label="Tutup detail" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/70 hover:bg-black text-white flex items-center justify-center transition-colors cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="relative aspect-video bg-slate-900 overflow-hidden">
+        <img id="homeModalCover" src="" alt="Cover" class="w-full h-full object-cover hidden">
+        <div id="homeModalPlaceholder" class="w-full h-full flex flex-col items-center justify-center text-slate-500 text-xs gap-1.5">
+          <i class="fa-regular fa-image text-3xl"></i>
+          <span>Tidak ada cover</span>
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#111827] via-transparent to-transparent pointer-events-none"></div>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="homeModalType" class="px-2.5 py-0.5 text-xs font-semibold rounded-md border"></span>
+          <span id="homeModalGenre" class="px-2.5 py-0.5 text-xs font-medium rounded-md bg-slate-800 text-slate-300 border border-slate-700"></span>
+        </div>
+        <h3 id="homeModalTitle" class="text-2xl font-bold text-white"></h3>
+        <p id="homeModalDesc" class="text-sm text-slate-300 leading-relaxed max-h-40 overflow-y-auto"></p>
+        <div class="pt-2 flex items-center gap-3 flex-wrap">
+          <button type="button" id="homeModalSaveBtn" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-indigo-600 to-pink-500 hover:opacity-95 text-white transition-all cursor-pointer disabled:opacity-60">
+            <i class="fa-regular fa-bookmark"></i>
+            <span>Simpan ke Koleksi</span>
+          </button>
+          <a id="homeModalOpenCover" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors">
+            <i class="fa-solid fa-up-right-from-square text-xs"></i>
+            <span>Cover Penuh</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Koleksi Saya Modal -->
+  <div id="collectionModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-[#111827] border border-[#1F293D] rounded-2xl max-w-lg w-full max-h-[85vh] overflow-hidden shadow-2xl flex flex-col">
+      <div class="px-6 py-4 border-b border-[#1F293D] flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-bold text-white">Koleksi Saya</h3>
+          <p class="text-xs text-slate-400">Media yang telah Anda simpan.</p>
+        </div>
+        <button type="button" id="closeCollectionModalBtn" aria-label="Tutup koleksi" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-3 overflow-y-auto flex-1">
+        <div id="collectionAlert" class="hidden" role="alert"></div>
+        <div id="collectionLoading" class="py-8 text-center text-sm text-slate-400">
+          <i class="fa-solid fa-spinner fa-spin mr-2 text-indigo-400"></i>
+          Memuat koleksi...
+        </div>
+        <div id="collectionEmpty" class="hidden py-8 text-center text-sm text-slate-400">
+          Koleksi Anda masih kosong. Klik tombol bookmark pada kartu media untuk menyimpannya.
+        </div>
+        <div id="collectionList" class="hidden space-y-2.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Toast -->
+  <div id="homeToast" class="hidden" role="status" aria-live="polite">
+    <i id="homeToastIcon"></i>
+    <span id="homeToastText"></span>
+  </div>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/navbar-auth.js"></script>
+  <script src="./js/home-catalog.js"></script>
 </body>
 </html>

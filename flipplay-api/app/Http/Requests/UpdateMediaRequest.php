@@ -33,6 +33,7 @@ class UpdateMediaRequest extends FormRequest
             'type' => ['sometimes', 'required', 'string', 'max:100'],
             'genre' => ['sometimes', 'required', 'string', 'max:100'],
             'description' => ['sometimes', 'nullable', 'string'],
+            'thumbnail' => ['sometimes', 'nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ];
     }
 }

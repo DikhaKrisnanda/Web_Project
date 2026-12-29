@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creator Studio - FlipPlay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="./output.css">
+</head>
+<body class="bg-[#0B0F19] text-slate-100 font-sans antialiased selection:bg-indigo-600 selection:text-white min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-[#0B0F19]/90 backdrop-blur-md border-b border-[#1F293D]">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="./index.html" class="flex items-center gap-3 group flex-shrink-0 focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded-lg p-1">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-pink-500 flex items-center justify-center shadow-lg shadow-indigo-500/30 group-hover:scale-105 transition-transform duration-300">
+          <i class="fa-solid fa-play text-white text-sm ml-0.5"></i>
+        </div>
+        <div>
+          <span class="text-2xl font-extrabold tracking-tight text-white flex items-center whitespace-nowrap">
+            Flip<span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-pink-500">Play</span>
+          </span>
+          <span class="hidden sm:block text-[10px] uppercase tracking-wider text-pink-400 font-semibold -mt-1 whitespace-nowrap">Creator Studio</span>
+        </div>
+      </a>
+
+      <ul class="hidden md:flex items-center gap-1 text-sm font-medium text-slate-300 whitespace-nowrap">
+        <li>
+          <a href="./index.html" class="px-3 py-2 rounded-lg hover:text-white hover:bg-slate-800/60 transition-colors">Beranda</a>
+        </li>
+        <li>
+          <a href="./index.html#katalog" class="px-3 py-2 rounded-lg hover:text-white hover:bg-slate-800/60 transition-colors">Katalog</a>
+        </li>
+        <li>
+          <a href="./vibe-grid.html" class="px-3 py-2 rounded-lg hover:text-white hover:bg-slate-800/60 transition-colors">The Vibe Grid</a>
+        </li>
+        <li>
+          <a href="./creator-studio.html" class="px-3 py-2 rounded-lg bg-pink-500/15 text-pink-300 border border-pink-500/30 font-semibold">Creator Studio</a>
+        </li>
+      </ul>
+
+      <div class="hidden md:flex items-center gap-2.5 flex-shrink-0 whitespace-nowrap">
+        <div id="studioUserLabel" class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-slate-900/70 border border-[#1F293D]"></div>
+        <button type="button" id="studioLogoutBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:text-white bg-slate-800/80 hover:bg-rose-600/90 border border-slate-700 hover:border-rose-500/50 transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
+          <i class="fa-solid fa-right-from-bracket text-[11px]"></i>
+          <span>Logout</span>
+        </button>
+      </div>
+
+      <button type="button" id="studioMobileMenuBtn" class="md:hidden p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 cursor-pointer" aria-label="Menu Creator Studio">
+        <i id="studioMobileMenuIcon" class="fa-solid fa-bars text-xl"></i>
+      </button>
+    </nav>
+
+    <div id="studioMobileMenu" class="hidden md:hidden border-t border-[#1F293D] bg-[#0B0F19]/95 px-4 pt-3 pb-5 space-y-3">
+      <ul class="space-y-1 text-sm font-medium text-slate-300">
+        <li><a href="./index.html" class="block px-3 py-2 rounded-lg hover:bg-slate-800 hover:text-white">Beranda</a></li>
+        <li><a href="./index.html#katalog" class="block px-3 py-2 rounded-lg hover:bg-slate-800 hover:text-white">Katalog</a></li>
+        <li><a href="./vibe-grid.html" class="block px-3 py-2 rounded-lg hover:bg-slate-800 hover:text-white">The Vibe Grid</a></li>
+        <li><a href="./creator-studio.html" class="block px-3 py-2 rounded-lg bg-pink-500/15 text-pink-300 border border-pink-500/30 font-semibold">Creator Studio</a></li>
+      </ul>
+      <div class="pt-3 border-t border-[#1F293D] flex items-center justify-between gap-3">
+        <div id="studioMobileUserLabel" class="flex items-center gap-2 min-w-0"></div>
+        <button type="button" id="studioMobileLogoutBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-rose-600/90 hover:bg-rose-500 transition-colors cursor-pointer">
+          <i class="fa-solid fa-right-from-bracket text-[11px]"></i>
+          <span>Logout</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="studioContent" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 w-full flex-1 space-y-6">
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+      <div>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-pink-500/15 text-pink-300 border border-pink-500/25 mb-2">
+          <i class="fa-solid fa-wand-magic-sparkles text-[10px]"></i>
+          Dashboard Pengelola
+        </span>
+        <h1 class="text-3xl font-extrabold text-white tracking-tight">Creator Studio</h1>
+        <p class="text-sm text-slate-400 mt-1">Setiap konten yang ditambahkan otomatis tampil di katalog Beranda FlipPlay.</p>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <a href="./index.html#katalog" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-indigo-300 hover:text-white bg-indigo-500/15 hover:bg-indigo-600 border border-indigo-500/30 transition-colors">
+          <i class="fa-solid fa-eye text-xs"></i>
+          <span>Lihat di Beranda</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- KPI Stat Cards -->
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="bg-[#111827] border border-[#1F293D] rounded-2xl p-5 flex items-center justify-between">
+        <div>
+          <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Total Konten</p>
+          <p id="statTotal" class="text-3xl font-extrabold text-white mt-1">0</p>
+        </div>
+        <div class="w-11 h-11 rounded-xl bg-indigo-500/15 border border-indigo-500/25 text-indigo-400 flex items-center justify-center text-lg">
+          <i class="fa-solid fa-layer-group"></i>
+        </div>
+      </div>
+
+      <div class="bg-[#111827] border border-[#1F293D] rounded-2xl p-5 flex items-center justify-between">
+        <div>
+          <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Dengan Cover</p>
+          <p id="statWithCover" class="text-3xl font-extrabold text-white mt-1">0</p>
+        </div>
+        <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/25 text-emerald-400 flex items-center justify-center text-lg">
+          <i class="fa-regular fa-image"></i>
+        </div>
+      </div>
+
+      <div class="bg-[#111827] border border-[#1F293D] rounded-2xl p-5 flex items-center justify-between">
+        <div>
+          <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Tipe Unik</p>
+          <p id="statTypes" class="text-3xl font-extrabold text-white mt-1">0</p>
+        </div>
+        <div class="w-11 h-11 rounded-xl bg-pink-500/15 border border-pink-500/25 text-pink-400 flex items-center justify-center text-lg">
+          <i class="fa-solid fa-tags"></i>
+        </div>
+      </div>
+    </section>
+
+    <div id="studioAlert" class="hidden" role="alert"></div>
+
+    <!-- Form Create / Edit -->
+    <section class="bg-[#111827] border border-[#1F293D] rounded-2xl p-5 sm:p-6 shadow-xl space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-800/80">
+        <div class="flex items-center gap-2.5">
+          <h2 id="formHeading" class="text-lg font-bold text-white">Tambah Konten Baru</h2>
+          <span id="formModeBadge" class="px-2.5 py-0.5 text-[11px] font-semibold rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/25">Mode Tambah</span>
+        </div>
+        <button type="button" id="cancelEditBtn" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors cursor-pointer">
+          <i class="fa-solid fa-xmark text-[11px]"></i>
+          <span>Batal Edit</span>
+        </button>
+      </div>
+
+      <form id="mediaForm" class="space-y-5" novalidate>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left Fields -->
+          <div class="lg:col-span-8 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="title" class="block text-sm font-medium text-slate-300 mb-1.5">Judul Media <span class="text-rose-400">*</span></label>
+                <input type="text" id="title" name="title" placeholder="Contoh: Naruto Shippuden"
+                  class="w-full px-4 py-2.5 bg-[#0B0F19] border border-[#1F293D] focus:border-indigo-500 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 transition-all" required>
+                <p class="text-xs text-rose-400 mt-1 hidden" data-error-for="title"></p>
+              </div>
+
+              <div>
+                <label for="type" class="block text-sm font-medium text-slate-300 mb-1.5">Tipe Media <span class="text-rose-400">*</span></label>
+                <select id="type" name="type"
+                  class="w-full px-4 py-2.5 bg-[#0B0F19] border border-[#1F293D] focus:border-indigo-500 rounded-xl text-sm text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 transition-all cursor-pointer" required>
+                  <option value="">-- Pilih Tipe --</option>
+                  <option value="anime">anime</option>
+                  <option value="drama">drama</option>
+                  <option value="manga">manga</option>
+                  <option value="light-novel">light-novel</option>
+                  <option value="movie">movie</option>
+                  <option value="series">series</option>
+                </select>
+                <p class="text-xs text-rose-400 mt-1 hidden" data-error-for="type"></p>
+              </div>
+            </div>
+
+            <div>
+              <label for="genre" class="block text-sm font-medium text-slate-300 mb-1.5">Genre <span class="text-rose-400">*</span></label>
+              <input type="text" id="genre" name="genre" placeholder="Contoh: Action, Adventure, Sci-Fi"
+                class="w-full px-4 py-2.5 bg-[#0B0F19] border border-[#1F293D] focus:border-indigo-500 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 transition-all" required>
+              <p class="text-xs text-rose-400 mt-1 hidden" data-error-for="genre"></p>
+            </div>
+
+            <div>
+              <label for="description" class="block text-sm font-medium text-slate-300 mb-1.5">Deskripsi</label>
+              <textarea id="description" name="description" rows="4" placeholder="Tuliskan sinopsis singkat konten..."
+                class="w-full px-4 py-2.5 bg-[#0B0F19] border border-[#1F293D] focus:border-indigo-500 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 transition-all resize-y"></textarea>
+              <p class="text-xs text-rose-400 mt-1 hidden" data-error-for="description"></p>
+            </div>
+          </div>
+
+          <!-- Right Cover Dropzone -->
+          <div class="lg:col-span-4 flex flex-col">
+            <label for="thumbnail" class="block text-sm font-medium text-slate-300 mb-1.5">Thumbnail / Cover</label>
+            <div id="coverDropzone" class="relative flex-1 min-h-[210px] rounded-xl border-2 border-dashed border-[#2C3A54] hover:border-indigo-500/70 bg-[#0B0F19] overflow-hidden flex flex-col items-center justify-center p-4 text-center transition-colors cursor-pointer">
+              <img id="coverPreviewImg" src="" alt="Preview Cover" class="hidden absolute inset-0 w-full h-full object-cover">
+              <div id="coverPlaceholder" class="space-y-2 pointer-events-none">
+                <div class="w-11 h-11 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center text-lg mx-auto">
+                  <i class="fa-solid fa-cloud-arrow-up"></i>
+                </div>
+                <p class="text-xs font-semibold text-slate-200">Klik untuk pilih gambar cover</p>
+                <p class="text-[11px] text-slate-500">JPG, JPEG, PNG, WEBP &bull; maks. 2 MB</p>
+              </div>
+              <input type="file" id="thumbnail" name="thumbnail" accept="image/jpeg,image/png,image/webp" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+            </div>
+
+            <div class="mt-2 flex items-center justify-between gap-2 min-h-[22px]">
+              <p id="coverFileName" class="text-[11px] text-slate-400 truncate">Belum ada file dipilih.</p>
+              <button type="button" id="clearFileBtn" class="hidden text-[11px] font-semibold text-rose-400 hover:text-rose-300 cursor-pointer whitespace-nowrap">
+                Hapus File
+              </button>
+            </div>
+            <p class="text-xs text-rose-400 mt-1 hidden" data-error-for="thumbnail"></p>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-slate-800/80 flex items-center justify-end gap-3">
+          <button type="button" id="resetFormBtn" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors cursor-pointer">
+            Reset Form
+          </button>
+          <button type="submit" id="submitMediaBtn"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-indigo-600 via-indigo-500 to-pink-500 hover:opacity-95 text-white shadow-lg shadow-indigo-500/20 transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
+            <i id="submitMediaIcon" class="fa-solid fa-plus text-xs"></i>
+            <span id="submitMediaText">Tambah Konten</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Daftar Konten -->
+    <section class="bg-[#111827] border border-[#1F293D] rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <h2 class="text-lg font-bold text-white">Daftar Konten</h2>
+          <span id="tableCountBadge" class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-slate-800 text-slate-300 border border-slate-700">0 item</span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <div class="relative flex-1 sm:w-60">
+            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs pointer-events-none"></i>
+            <input type="text" id="studioSearchInput" placeholder="Cari judul atau genre..."
+              class="w-full pl-8 pr-3 py-2 bg-[#0B0F19] border border-[#1F293D] focus:border-indigo-500 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none">
+          </div>
+
+          <select id="studioTypeFilter" class="px-3 py-2 bg-[#0B0F19] border border-[#1F293D] focus:border-indigo-500 rounded-xl text-xs text-slate-200 focus:outline-none cursor-pointer">
+            <option value="Semua">Semua Tipe</option>
+          </select>
+
+          <button type="button" id="refreshBtn" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors cursor-pointer whitespace-nowrap">
+            <i class="fa-solid fa-arrows-rotate text-[11px]"></i>
+            <span>Muat Ulang</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="tableLoading" class="py-12 text-center text-sm text-slate-400">
+        <i class="fa-solid fa-spinner fa-spin mr-2 text-indigo-400"></i>
+        Memuat data konten...
+      </div>
+
+      <div id="tableEmpty" class="hidden py-12 text-center text-sm text-slate-400 bg-[#0B0F19]/60 border border-[#1F293D] rounded-xl">
+        Belum ada konten media yang cocok.
+      </div>
+
+      <div id="tableWrapper" class="hidden overflow-x-auto rounded-xl border border-[#1F293D]">
+        <table class="min-w-full divide-y divide-[#1F293D] text-sm text-left">
+          <thead class="bg-[#0B0F19]/90 text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <tr>
+              <th class="px-4 py-3.5 w-14">ID</th>
+              <th class="px-4 py-3.5 w-24">Cover</th>
+              <th class="px-4 py-3.5">Judul</th>
+              <th class="px-4 py-3.5">Tipe</th>
+              <th class="px-4 py-3.5">Genre</th>
+              <th class="px-4 py-3.5">Deskripsi</th>
+              <th class="px-4 py-3.5 text-right">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="mediaTableBody" class="divide-y divide-[#1F293D] bg-[#111827]"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Preview Modal -->
+  <div id="previewModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-[#111827] border border-[#1F293D] rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl relative">
+      <button type="button" id="closePreviewBtn" aria-label="Tutup preview" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/70 hover:bg-black text-white flex items-center justify-center transition-colors cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="relative aspect-video bg-slate-900 overflow-hidden">
+        <img id="previewModalImg" src="" alt="Preview" class="w-full h-full object-cover hidden">
+        <div id="previewModalPlaceholder" class="w-full h-full flex flex-col items-center justify-center text-slate-500 text-xs gap-1.5">
+          <i class="fa-regular fa-image text-3xl"></i>
+          <span>Tidak ada cover</span>
+        </div>
+      </div>
+      <div class="p-6 space-y-3">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="previewModalType" class="px-2.5 py-0.5 text-xs font-semibold rounded-md border"></span>
+          <span id="previewModalGenre" class="px-2.5 py-0.5 text-xs font-medium rounded-md bg-slate-800 text-slate-300 border border-slate-700"></span>
+        </div>
+        <h3 id="previewModalTitle" class="text-xl font-bold text-white"></h3>
+        <p id="previewModalDesc" class="text-sm text-slate-300 leading-relaxed max-h-40 overflow-y-auto"></p>
+        <div class="pt-2 flex items-center gap-2.5">
+          <button type="button" id="previewEditBtn" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors cursor-pointer">
+            <i class="fa-solid fa-pen"></i>
+            <span>Edit Konten</span>
+          </button>
+          <a id="previewOpenFile" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors">
+            <i class="fa-solid fa-up-right-from-square"></i>
+            <span>Buka Cover</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="studioToast" class="hidden" role="status" aria-live="polite">
+    <i id="studioToastIcon"></i>
+    <span id="studioToastText"></span>
+  </div>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/creator-studio.js"></script>
+</body>
+</html>

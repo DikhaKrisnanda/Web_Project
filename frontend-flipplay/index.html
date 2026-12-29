@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlipPlay - Katalog Media</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="brand">FlipPlay</a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link active">Beranda</a>
+        <a href="creator-studio.html" id="creatorStudioLink" class="nav-link hidden">Creator Studio</a>
+        <span id="userInfo" class="user-info hidden"></span>
+        <a href="login.html" id="loginLink" class="nav-link">Login</a>
+        <a href="register.html" id="registerLink" class="btn btn-primary btn-sm">Register</a>
+        <button type="button" id="logoutBtn" class="btn btn-secondary btn-sm hidden">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Katalog Media FlipPlay</h1>
+        <p class="page-subtitle">Daftar anime, drama, manga, light novel, movie, dan series yang tersedia.</p>
+      </div>
+
+      <form id="searchForm" class="search-bar">
+        <input type="text" id="searchInput" name="title" placeholder="Cari judul media...">
+        <button type="submit" class="btn btn-primary btn-sm">Cari</button>
+        <button type="button" id="resetSearchBtn" class="btn btn-secondary btn-sm hidden">Reset</button>
+      </form>
+    </div>
+
+    <div id="pageAlert" class="alert hidden" role="alert"></div>
+
+    <div id="loadingBox" class="state-box">
+      <span class="spinner"></span>
+      <span>Memuat daftar media...</span>
+    </div>
+
+    <div id="emptyBox" class="state-box hidden">
+      Belum ada data media yang ditemukan.
+    </div>
+
+    <div id="mediaGrid" class="media-grid hidden"></div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>
