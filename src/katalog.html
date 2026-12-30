@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog - FlipPlay</title>
+  <meta name="description" content="Jelajahi seluruh katalog anime, drama, manga, light novel, movie, dan series di FlipPlay.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="./output.css">
+</head>
+<body data-page="katalog" data-base="./" class="bg-[#0B0F19] text-slate-100 font-sans antialiased selection:bg-indigo-600 selection:text-white min-h-screen flex flex-col">
+
+  <header id="siteHeader"></header>
+
+  <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full space-y-8">
+    <!-- Page Header -->
+    <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div class="space-y-1">
+        <h1 class="text-3xl font-bold tracking-tight text-slate-50">Katalog Media</h1>
+        <p class="text-sm text-slate-400">Jelajahi seluruh koleksi anime, drama, manga, light novel, movie, dan series FlipPlay.</p>
+      </div>
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <a href="./creator-studio.html" id="katalogCreatorLink" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium text-indigo-300 bg-indigo-500/15 hover:bg-indigo-500/25 transition-colors">
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+          <span>Kelola Konten</span>
+        </a>
+        <a href="./koleksi.html" id="katalogKoleksiLink" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium text-slate-200 bg-[#141926] hover:bg-[#1E2538] transition-colors">
+          <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
+          <span>Koleksi Saya</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Borderless Search, Filter & Sort Controls -->
+    <section class="space-y-4">
+      <div class="flex flex-col md:flex-row items-stretch md:items-center gap-3">
+        <form id="katalogSearchForm" class="flex items-center gap-2 flex-1">
+          <div class="relative flex-1 min-w-0 max-w-lg">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input type="text" id="katalogSearchInput" placeholder="Cari judul media..."
+              class="w-full pl-11 pr-4 py-2.5 bg-[#141926] rounded-full text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 transition-all">
+          </div>
+          <button type="submit" class="px-5 py-2.5 rounded-full text-sm font-medium bg-indigo-600 hover:bg-indigo-500 text-white transition-colors cursor-pointer">
+            Cari
+          </button>
+          <button type="button" id="katalogResetBtn" class="hidden px-4 py-2.5 rounded-full text-sm font-medium text-slate-300 bg-[#141926] hover:bg-[#1E2538] transition-colors cursor-pointer">
+            Reset
+          </button>
+        </form>
+
+        <div class="flex items-center gap-2">
+          <select id="katalogSortSelect" aria-label="Urutkan media"
+            class="px-4 py-2.5 bg-[#141926] rounded-full text-sm text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 cursor-pointer transition-all">
+            <option value="newest">Terbaru</option>
+            <option value="title-asc">Judul A–Z</option>
+            <option value="title-desc">Judul Z–A</option>
+          </select>
+
+          <button type="button" id="katalogRefreshBtn" title="Muat ulang"
+            class="p-2.5 rounded-full text-slate-300 hover:text-white bg-[#141926] hover:bg-[#1E2538] transition-colors cursor-pointer">
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <div id="katalogTypeFilters" class="flex items-center gap-2 flex-wrap"></div>
+        <span id="katalogCount" class="text-xs text-slate-400 whitespace-nowrap">Memuat...</span>
+      </div>
+    </section>
+
+    <div id="katalogAlert" class="hidden" role="alert"></div>
+
+    <!-- Loading -->
+    <div id="katalogLoading" class="py-16 text-center text-sm text-slate-400 bg-[#141926]/60 rounded-xl">
+      <i data-lucide="loader-2" class="w-5 h-5 animate-spin inline-block mr-2 text-indigo-400 align-middle"></i>
+      <span>Memuat daftar media...</span>
+    </div>
+
+    <!-- Empty -->
+    <div id="katalogEmpty" class="hidden py-16 text-center bg-[#141926]/60 rounded-xl space-y-2">
+      <i data-lucide="film" class="w-8 h-8 text-slate-500 mx-auto"></i>
+      <p id="katalogEmptyText" class="text-sm text-slate-400">Belum ada media yang tersedia.</p>
+    </div>
+
+    <!-- Cinematic Poster Grid -->
+    <section id="katalogGrid" class="hidden grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-5"></section>
+
+    <!-- Category Shortcuts -->
+    <section class="pt-8 border-t border-white/[0.06] space-y-4">
+      <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Telusuri per Kategori</h2>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <a href="./Content/anime.html" class="flex items-center justify-between px-4 py-3.5 rounded-xl bg-[#141926] hover:bg-[#1C2333] transition-colors group">
+          <span class="inline-flex items-center gap-2.5 text-sm font-medium text-slate-200 group-hover:text-white">
+            <i data-lucide="tv" class="w-4 h-4 text-indigo-400"></i>
+            Anime
+          </span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-500 group-hover:text-indigo-400 transition-colors"></i>
+        </a>
+        <a href="./Content/manga.html" class="flex items-center justify-between px-4 py-3.5 rounded-xl bg-[#141926] hover:bg-[#1C2333] transition-colors group">
+          <span class="inline-flex items-center gap-2.5 text-sm font-medium text-slate-200 group-hover:text-white">
+            <i data-lucide="book-open" class="w-4 h-4 text-indigo-400"></i>
+            Manga
+          </span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-500 group-hover:text-indigo-400 transition-colors"></i>
+        </a>
+        <a href="./Content/drama.html" class="flex items-center justify-between px-4 py-3.5 rounded-xl bg-[#141926] hover:bg-[#1C2333] transition-colors group">
+          <span class="inline-flex items-center gap-2.5 text-sm font-medium text-slate-200 group-hover:text-white">
+            <i data-lucide="film" class="w-4 h-4 text-indigo-400"></i>
+            Drama
+          </span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-500 group-hover:text-indigo-400 transition-colors"></i>
+        </a>
+        <a href="./Content/light-novel.html" class="flex items-center justify-between px-4 py-3.5 rounded-xl bg-[#141926] hover:bg-[#1C2333] transition-colors group">
+          <span class="inline-flex items-center gap-2.5 text-sm font-medium text-slate-200 group-hover:text-white">
+            <i data-lucide="feather" class="w-4 h-4 text-indigo-400"></i>
+            Light Novel
+          </span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-500 group-hover:text-indigo-400 transition-colors"></i>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/layout.js"></script>
+  <script src="./js/media-ui.js"></script>
+  <script src="./js/katalog.js"></script>
+</body>
+</html>

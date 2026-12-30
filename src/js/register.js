@@ -1,18 +1,15 @@
 const registerForm = document.getElementById('registerForm');
 const registerBtn = document.getElementById('registerBtn');
-const registerBtnIcon = document.getElementById('registerBtnIcon');
-const registerBtnText = document.getElementById('registerBtnText');
 const registerAlert = document.getElementById('registerAlert');
 
 function setRegisterLoading(isLoading) {
   registerBtn.disabled = isLoading;
   if (isLoading) {
-    registerBtnIcon.className = 'fa-solid fa-spinner fa-spin text-xs';
-    registerBtnText.textContent = 'Mendaftar...';
+    registerBtn.innerHTML = '<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Mendaftar...</span>';
   } else {
-    registerBtnIcon.className = 'fa-solid fa-user-plus text-xs';
-    registerBtnText.textContent = 'Daftar Sekarang';
+    registerBtn.innerHTML = '<i data-lucide="user-plus" class="w-4 h-4"></i><span>Daftar Sekarang</span>';
   }
+  refreshIcons();
 }
 
 registerForm.addEventListener('submit', async (event) => {
@@ -48,13 +45,13 @@ registerForm.addEventListener('submit', async (event) => {
       }),
     });
 
-    showAlert(registerAlert, result?.message || 'Registrasi berhasil! Mengalihkan ke halaman login...', 'success');
+    showAlert(registerAlert, result?.message || 'Registrasi berhasil! Mengalihkan ke halaman masuk...', 'success');
     registerForm.reset();
 
     sessionStorage.setItem('authNotice', 'Registrasi berhasil. Silakan masuk menggunakan akun baru Anda.');
     setTimeout(() => {
       window.location.href = './login.html';
-    }, 900);
+    }, 850);
   } catch (err) {
     if (err.status === 422 && err.errors) {
       renderFieldErrors(err.errors, registerForm);

@@ -1,6 +1,5 @@
 const loginForm = document.getElementById('loginForm');
 const loginBtn = document.getElementById('loginBtn');
-const loginBtnIcon = document.getElementById('loginBtnIcon');
 const loginBtnText = document.getElementById('loginBtnText');
 const loginAlert = document.getElementById('loginAlert');
 
@@ -13,12 +12,11 @@ if (notice) {
 function setLoginLoading(isLoading) {
   loginBtn.disabled = isLoading;
   if (isLoading) {
-    loginBtnIcon.className = 'fa-solid fa-spinner fa-spin text-xs';
-    loginBtnText.textContent = 'Memproses...';
+    loginBtn.innerHTML = '<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Memproses...</span>';
   } else {
-    loginBtnIcon.className = 'fa-solid fa-right-to-bracket text-xs';
-    loginBtnText.textContent = 'Masuk';
+    loginBtn.innerHTML = '<i data-lucide="log-in" class="w-4 h-4"></i><span>Masuk</span>';
   }
+  refreshIcons();
 }
 
 loginForm.addEventListener('submit', async (event) => {

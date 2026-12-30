@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Koleksi Saya - FlipPlay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="./output.css">
+</head>
+<body data-page="koleksi" data-base="./" class="bg-[#0B0F19] text-slate-100 font-sans antialiased selection:bg-indigo-600 selection:text-white min-h-screen flex flex-col">
+
+  <header id="siteHeader"></header>
+
+  <main id="koleksiContent" class="hidden flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full space-y-8">
+    <!-- Header -->
+    <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div class="space-y-1">
+        <h1 class="text-3xl font-bold tracking-tight text-slate-50">Koleksi Saya</h1>
+        <p class="text-sm text-slate-400">Daftar media favorit yang telah Anda simpan.</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="./katalog.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-500 transition-colors">
+          <i data-lucide="layout-grid" class="w-4 h-4"></i>
+          <span>Jelajahi Katalog</span>
+        </a>
+        <button type="button" id="koleksiRefreshBtn" title="Muat ulang koleksi"
+          class="p-2 rounded-lg text-slate-300 hover:text-white bg-[#141926] hover:bg-[#1E2538] transition-colors cursor-pointer">
+          <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- Borderless Search & Filter Bar -->
+    <section class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+      <div class="relative flex-1 max-w-sm">
+        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        <input type="text" id="koleksiSearchInput" placeholder="Cari di koleksi saya..."
+          class="w-full pl-11 pr-4 py-2.5 bg-[#141926] rounded-full text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 transition-all">
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 justify-between md:justify-end">
+        <div id="koleksiTypeFilters" class="flex items-center gap-2 flex-wrap"></div>
+        <span id="koleksiCount" class="text-xs text-slate-400 whitespace-nowrap ml-1">0 item</span>
+      </div>
+    </section>
+
+    <div id="koleksiAlert" class="hidden" role="alert"></div>
+
+    <!-- Loading -->
+    <div id="koleksiLoading" class="py-16 text-center text-sm text-slate-400 bg-[#141926]/60 rounded-xl">
+      <i data-lucide="loader-2" class="w-5 h-5 animate-spin inline-block mr-2 text-indigo-400 align-middle"></i>
+      <span>Memuat koleksi Anda...</span>
+    </div>
+
+    <!-- Empty -->
+    <div id="koleksiEmpty" class="hidden py-16 px-4 text-center bg-[#141926]/60 rounded-xl space-y-4">
+      <div class="w-12 h-12 rounded-xl bg-white/[0.05] text-slate-400 flex items-center justify-center mx-auto">
+        <i data-lucide="bookmark" class="w-6 h-6"></i>
+      </div>
+      <div class="space-y-1">
+        <h2 id="koleksiEmptyTitle" class="text-base font-semibold text-slate-100">Koleksi masih kosong</h2>
+        <p id="koleksiEmptyDesc" class="text-sm text-slate-400">Simpan anime, drama, manga, atau film favorit Anda dari halaman Katalog.</p>
+      </div>
+      <a href="./katalog.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium bg-indigo-600 hover:bg-indigo-500 text-white transition-colors">
+        <i data-lucide="compass" class="w-4 h-4"></i>
+        <span>Jelajahi Katalog</span>
+      </a>
+    </div>
+
+    <!-- Cinematic Poster Grid -->
+    <section id="koleksiGrid" class="hidden grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-6"></section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/layout.js"></script>
+  <script src="./js/media-ui.js"></script>
+  <script src="./js/koleksi.js"></script>
+</body>
+</html>

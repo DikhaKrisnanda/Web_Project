@@ -7,71 +7,48 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
   <link rel="stylesheet" href="./output.css">
 </head>
-<body class="bg-[#0B0F19] text-slate-100 font-sans antialiased selection:bg-indigo-600 selection:text-white min-h-screen flex flex-col">
+<body data-page="login" data-base="./" class="bg-[#0B0F19] text-slate-100 font-sans antialiased selection:bg-indigo-600 selection:text-white min-h-screen flex flex-col">
 
-  <header class="bg-[#0B0F19]/85 backdrop-blur-md border-b border-[#1F293D]">
-    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      <a href="./index.html" class="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded-lg p-1">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-pink-500 flex items-center justify-center shadow-lg shadow-indigo-500/30 group-hover:scale-105 transition-transform duration-300">
-          <i class="fa-solid fa-play text-white text-sm ml-0.5"></i>
-        </div>
-        <div>
-          <span class="text-2xl font-extrabold tracking-tight text-white flex items-center">
-            Flip<span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-pink-500">Play</span>
-          </span>
-          <span class="hidden sm:block text-[10px] uppercase tracking-wider text-slate-400 font-medium -mt-1">Stream & Read</span>
-        </div>
-      </a>
+  <header id="siteHeader"></header>
 
-      <div class="flex items-center gap-3">
-        <a href="./index.html" class="text-sm font-medium text-slate-300 hover:text-white px-3 py-2 rounded-lg hover:bg-slate-800/60 transition-colors">
-          Beranda
-        </a>
-        <a href="./register.html" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-800/80 hover:bg-slate-700 text-slate-100 border border-[#1F293D] transition-colors">
-          Coba Gratis
-        </a>
-      </div>
-    </nav>
-  </header>
+  <main class="relative flex-1 flex items-center justify-center px-4 py-14 overflow-hidden">
+    <div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[480px] h-[300px] bg-indigo-600/10 blur-[130px] rounded-full pointer-events-none -z-10"></div>
 
-  <main class="flex-1 flex items-center justify-center px-4 py-12 relative overflow-hidden">
-    <div class="absolute top-10 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-gradient-to-tr from-indigo-600/20 to-pink-500/15 blur-[120px] rounded-full pointer-events-none -z-10"></div>
-
-    <div class="w-full max-w-md bg-[#111827] border border-[#1F293D] rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6">
+    <div class="w-full max-w-md bg-[#111827] rounded-2xl p-6 sm:p-8 space-y-6 shadow-2xl shadow-black/40 ring-1 ring-white/[0.06]">
       <div class="text-center space-y-1.5">
-        <h1 class="text-2xl font-bold text-white">Masuk ke FlipPlay</h1>
-        <p class="text-sm text-slate-400">Lanjutkan streaming dan bacaan favoritmu.</p>
+        <h1 class="text-2xl font-bold tracking-tight text-slate-50">Masuk ke FlipPlay</h1>
+        <p class="text-sm text-slate-400">Lanjutkan streaming dan koleksi bacaan favoritmu.</p>
       </div>
 
       <div id="loginAlert" class="hidden" role="alert"></div>
 
       <form id="loginForm" class="space-y-4" novalidate>
         <div>
-          <label for="email" class="block text-sm font-medium text-slate-300 mb-1.5">Email</label>
+          <label for="email" class="block text-xs font-medium text-slate-300 mb-1.5">Email</label>
           <input
             type="email"
             id="email"
             name="email"
             placeholder="nama@email.com"
             autocomplete="email"
-            class="w-full px-4 py-2.5 bg-[#0B0F19] border border-[#1F293D] focus:border-indigo-500 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 transition-all"
+            class="w-full px-3.5 py-2.5 bg-[#141926] rounded-lg text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 transition-all"
             required
           >
           <p class="text-xs text-rose-400 mt-1 hidden" data-error-for="email"></p>
         </div>
 
         <div>
-          <label for="password" class="block text-sm font-medium text-slate-300 mb-1.5">Password</label>
+          <label for="password" class="block text-xs font-medium text-slate-300 mb-1.5">Password</label>
           <input
             type="password"
             id="password"
             name="password"
             placeholder="Masukkan password"
             autocomplete="current-password"
-            class="w-full px-4 py-2.5 bg-[#0B0F19] border border-[#1F293D] focus:border-indigo-500 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 transition-all"
+            class="w-full px-3.5 py-2.5 bg-[#141926] rounded-lg text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 transition-all"
             required
           >
           <p class="text-xs text-rose-400 mt-1 hidden" data-error-for="password"></p>
@@ -80,21 +57,24 @@
         <button
           type="submit"
           id="loginBtn"
-          class="w-full py-2.5 px-4 rounded-xl text-sm font-semibold bg-gradient-to-r from-indigo-600 via-indigo-500 to-pink-500 hover:opacity-95 text-white shadow-lg shadow-indigo-500/25 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+          class="w-full py-2.5 px-4 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
         >
-          <i id="loginBtnIcon" class="fa-solid fa-right-to-bracket text-xs"></i>
+          <i id="loginBtnIcon" data-lucide="log-in" class="w-4 h-4"></i>
           <span id="loginBtnText">Masuk</span>
         </button>
       </form>
 
       <p class="text-sm text-slate-400 text-center">
         Belum punya akun?
-        <a href="./register.html" class="text-indigo-400 hover:text-indigo-300 font-semibold">Daftar di sini</a>
+        <a href="./register.html" class="text-indigo-400 hover:text-indigo-300 font-medium">Daftar sekarang</a>
       </p>
     </div>
   </main>
 
+  <footer id="siteFooter"></footer>
+
   <script src="./js/api.js"></script>
+  <script src="./js/layout.js"></script>
   <script src="./js/login.js"></script>
 </body>
 </html>

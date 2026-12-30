@@ -1,7 +1,6 @@
 (function () {
   const token = localStorage.getItem('token');
   const userRole = localStorage.getItem('userRole');
-  const userName = localStorage.getItem('userName');
 
   // Route Guard: wajib login & role creator
   if (!token) {
@@ -21,13 +20,6 @@
   }
 
   const studioContent = document.getElementById('studioContent');
-  const studioUserLabel = document.getElementById('studioUserLabel');
-  const studioMobileUserLabel = document.getElementById('studioMobileUserLabel');
-  const studioLogoutBtn = document.getElementById('studioLogoutBtn');
-  const studioMobileLogoutBtn = document.getElementById('studioMobileLogoutBtn');
-  const studioMobileMenuBtn = document.getElementById('studioMobileMenuBtn');
-  const studioMobileMenu = document.getElementById('studioMobileMenu');
-  const studioMobileMenuIcon = document.getElementById('studioMobileMenuIcon');
   const studioAlert = document.getElementById('studioAlert');
 
   const statTotal = document.getElementById('statTotal');
@@ -45,8 +37,6 @@
   const clearFileBtn = document.getElementById('clearFileBtn');
   const resetFormBtn = document.getElementById('resetFormBtn');
   const submitMediaBtn = document.getElementById('submitMediaBtn');
-  const submitMediaIcon = document.getElementById('submitMediaIcon');
-  const submitMediaText = document.getElementById('submitMediaText');
   const cancelEditBtn = document.getElementById('cancelEditBtn');
 
   const tableCountBadge = document.getElementById('tableCountBadge');
@@ -69,57 +59,12 @@
   const previewEditBtn = document.getElementById('previewEditBtn');
   const previewOpenFile = document.getElementById('previewOpenFile');
 
-  const studioToast = document.getElementById('studioToast');
-  const studioToastIcon = document.getElementById('studioToastIcon');
-  const studioToastText = document.getElementById('studioToastText');
-
   let mediaItems = [];
   let editingId = null;
   let previewItem = null;
   let previewObjectUrl = null;
-  let toastTimer = null;
 
   studioContent.classList.remove('hidden');
-
-  const displayName = userName || 'Creator';
-  const initial = displayName.trim().charAt(0).toUpperCase() || 'C';
-  const userBadgeHtml = `
-    <span class="w-7 h-7 rounded-full bg-gradient-to-tr from-indigo-600 to-pink-500 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">${escapeHtml(initial)}</span>
-    <span class="text-sm font-medium text-slate-200 max-w-[120px] truncate">${escapeHtml(displayName)}</span>
-    <span class="px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide rounded-full border bg-pink-500/20 text-pink-300 border-pink-500/30">${escapeHtml(userRole)}</span>
-  `;
-  studioUserLabel.innerHTML = userBadgeHtml;
-  studioMobileUserLabel.innerHTML = userBadgeHtml;
-
-  function showToast(message, type = 'success') {
-    const palette = {
-      success: 'bg-emerald-950/95 border-emerald-500/40 text-emerald-100',
-      error: 'bg-rose-950/95 border-rose-500/40 text-rose-100',
-      info: 'bg-indigo-950/95 border-indigo-500/40 text-indigo-100',
-    };
-    const icons = {
-      success: 'fa-solid fa-circle-check text-emerald-400',
-      error: 'fa-solid fa-circle-exclamation text-rose-400',
-      info: 'fa-solid fa-circle-info text-indigo-400',
-    };
-    studioToast.className = `fixed bottom-5 right-5 z-[60] max-w-sm px-4 py-3 rounded-xl border shadow-2xl backdrop-blur-md flex items-center gap-2.5 text-sm ${palette[type] || palette.info}`;
-    studioToastIcon.className = icons[type] || icons.info;
-    studioToastText.textContent = message;
-
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      studioToast.classList.add('hidden');
-    }, 3200);
-  }
-
-  function getTypeBadgeClass(type) {
-    const t = String(type || '').toLowerCase();
-    if (t.includes('anime')) return 'bg-pink-500/20 text-pink-300 border-pink-500/30';
-    if (t.includes('manga')) return 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30';
-    if (t.includes('drama') || t.includes('series')) return 'bg-amber-500/20 text-amber-300 border-amber-500/30';
-    if (t.includes('novel')) return 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30';
-    return 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30';
-  }
 
   function revokeObjectUrl() {
     if (previewObjectUrl) {
@@ -177,15 +122,13 @@
   function setSubmitLoading(isLoading) {
     submitMediaBtn.disabled = isLoading;
     if (isLoading) {
-      submitMediaIcon.className = 'fa-solid fa-spinner fa-spin text-xs';
-      submitMediaText.textContent = editingId !== null ? 'Memperbarui...' : 'Menyimpan...';
+      submitMediaBtn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>${editingId !== null ? 'Memperbarui...' : 'Menyimpan...'}</span>`;
     } else if (editingId !== null) {
-      submitMediaIcon.className = 'fa-solid fa-floppy-disk text-xs';
-      submitMediaText.textContent = 'Simpan Perubahan';
+      submitMediaBtn.innerHTML = '<i data-lucide="save" class="w-4 h-4"></i><span>Simpan Perubahan</span>';
     } else {
-      submitMediaIcon.className = 'fa-solid fa-plus text-xs';
-      submitMediaText.textContent = 'Tambah Konten';
+      submitMediaBtn.innerHTML = '<i data-lucide="plus" class="w-4 h-4"></i><span>Tambah Konten</span>';
     }
+    refreshIcons();
   }
 
   function setCreateMode() {
@@ -195,8 +138,8 @@
     mediaForm.reset();
     clearFieldErrors(mediaForm);
     formHeading.textContent = 'Tambah Konten Baru';
-    formModeBadge.textContent = 'Mode Tambah';
-    formModeBadge.className = 'px-2.5 py-0.5 text-[11px] font-semibold rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/25';
+    formModeBadge.textContent = 'Tambah';
+    formModeBadge.className = 'px-2.5 py-0.5 text-[11px] font-medium rounded-full bg-white/[0.06] text-slate-300';
     cancelEditBtn.classList.add('hidden');
     showCoverPreview('', 'Belum ada file dipilih.', false);
     setSubmitLoading(false);
@@ -215,9 +158,9 @@
     mediaForm.description.value = item.description || '';
     thumbnailInput.value = '';
 
-    formHeading.textContent = `Edit Konten`;
-    formModeBadge.textContent = `Mode Edit #${item.id}`;
-    formModeBadge.className = 'px-2.5 py-0.5 text-[11px] font-semibold rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30';
+    formHeading.textContent = 'Edit Konten';
+    formModeBadge.textContent = `Edit #${item.id}`;
+    formModeBadge.className = 'px-2.5 py-0.5 text-[11px] font-medium rounded-full bg-indigo-500/20 text-indigo-300';
     cancelEditBtn.classList.remove('hidden');
     setSubmitLoading(false);
 
@@ -233,28 +176,24 @@
   function updateStatsAndFilterOptions() {
     const total = mediaItems.length;
     const withCover = mediaItems.filter((item) => Boolean(item.thumbnail_url)).length;
-    const types = Array.from(new Set(mediaItems.map((m) => String(m.type || '').trim()).filter(Boolean)));
+    const types = getUniqueNormalizedTypes(mediaItems);
 
     statTotal.textContent = String(total);
     statWithCover.textContent = String(withCover);
     statTypes.textContent = String(types.length);
 
-    const prevFilter = studioTypeFilter.value || 'Semua';
-    studioTypeFilter.innerHTML = `<option value="Semua">Semua Tipe</option>` +
-      types.map((t) => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
-    if (types.includes(prevFilter)) {
-      studioTypeFilter.value = prevFilter;
-    } else {
-      studioTypeFilter.value = 'Semua';
-    }
+    const prevFilter = studioTypeFilter.value || 'all';
+    studioTypeFilter.innerHTML = `<option value="all">Semua Tipe</option>` +
+      types.map((t) => `<option value="${escapeHtml(t.key)}">${escapeHtml(t.label)}</option>`).join('');
+    studioTypeFilter.value = types.some((t) => t.key === prevFilter) ? prevFilter : 'all';
   }
 
   function renderStudioTable() {
     const query = studioSearchInput.value.trim().toLowerCase();
-    const selectedType = studioTypeFilter.value || 'Semua';
+    const selectedType = studioTypeFilter.value || 'all';
 
     const filtered = mediaItems.filter((item) => {
-      const matchType = selectedType === 'Semua' || String(item.type || '').trim() === selectedType;
+      const matchType = selectedType === 'all' || normalizeTypeKey(item.type) === selectedType;
       const matchQuery =
         !query ||
         String(item.title || '').toLowerCase().includes(query) ||
@@ -274,42 +213,41 @@
 
     tableEmpty.classList.add('hidden');
     mediaTableBody.innerHTML = filtered.map((item) => {
-      const badgeCls = getTypeBadgeClass(item.type);
       const thumbCell = item.thumbnail_url
-        ? `<button type="button" data-action="preview" data-id="${escapeHtml(item.id)}" class="block rounded-lg overflow-hidden border border-slate-700 hover:border-indigo-400 transition-colors cursor-pointer" title="Lihat preview">
-             <img src="${escapeHtml(item.thumbnail_url)}" alt="${escapeHtml(item.title)}" class="w-16 h-11 object-cover block">
+        ? `<button type="button" data-action="preview" data-id="${escapeHtml(item.id)}" class="block rounded-md overflow-hidden ring-1 ring-white/10 hover:ring-indigo-500/70 transition-all cursor-pointer" title="Lihat preview">
+             <img src="${escapeHtml(item.thumbnail_url)}" alt="${escapeHtml(item.title)}" class="w-14 h-20 object-cover block">
            </button>`
-        : `<button type="button" data-action="preview" data-id="${escapeHtml(item.id)}" class="w-16 h-11 rounded-lg bg-slate-800/80 border border-slate-700/70 flex items-center justify-center text-slate-500 hover:text-slate-300 text-xs cursor-pointer" title="Tidak ada cover">
-             <i class="fa-regular fa-image"></i>
+        : `<button type="button" data-action="preview" data-id="${escapeHtml(item.id)}" class="w-14 h-20 rounded-md bg-[#141926] flex items-center justify-center text-slate-500 hover:text-slate-300 cursor-pointer" title="Tidak ada cover">
+             <i data-lucide="image" class="w-4 h-4"></i>
            </button>`;
 
       const descText = item.description ? escapeHtml(item.description) : '-';
 
       return `
-        <tr class="hover:bg-slate-800/40 transition-colors">
-          <td class="px-4 py-3 text-slate-400 font-mono text-xs whitespace-nowrap">#${escapeHtml(item.id)}</td>
+        <tr class="hover:bg-white/[0.03] transition-colors">
+          <td class="px-4 py-3 text-slate-400 font-mono text-xs whitespace-nowrap">${escapeHtml(item.id)}</td>
           <td class="px-4 py-3 whitespace-nowrap">${thumbCell}</td>
-          <td class="px-4 py-3 font-semibold text-white max-w-[200px] truncate" title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</td>
+          <td class="px-4 py-3 font-medium text-slate-100 max-w-[200px] truncate" title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</td>
           <td class="px-4 py-3 whitespace-nowrap">
-            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${badgeCls}">${escapeHtml(item.type)}</span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white/[0.06] text-slate-200">${escapeHtml(getTypeLabel(item.type))}</span>
           </td>
           <td class="px-4 py-3 text-slate-300 whitespace-nowrap">${escapeHtml(item.genre)}</td>
-          <td class="px-4 py-3 text-slate-400 max-w-xs line-clamp-2">${descText}</td>
+          <td class="px-4 py-3 text-slate-400 max-w-xs line-clamp-2 text-xs leading-relaxed">${descText}</td>
           <td class="px-4 py-3 whitespace-nowrap text-right">
             <div class="inline-flex items-center gap-1.5">
               <button type="button" data-action="preview" data-id="${escapeHtml(item.id)}" title="Lihat Detail"
-                class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-indigo-500/15 hover:bg-indigo-600 text-indigo-300 hover:text-white border border-indigo-500/30 transition-colors cursor-pointer">
-                <i class="fa-solid fa-eye text-[10px]"></i>
+                class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white bg-white/[0.05] hover:bg-white/[0.1] transition-colors cursor-pointer">
+                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
                 <span class="hidden sm:inline">Lihat</span>
               </button>
               <button type="button" data-action="edit" data-id="${escapeHtml(item.id)}" title="Edit Konten"
-                class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors cursor-pointer">
-                <i class="fa-solid fa-pen text-[10px]"></i>
+                class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-indigo-300 hover:text-white bg-indigo-500/15 hover:bg-indigo-600 transition-colors cursor-pointer">
+                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
                 <span class="hidden sm:inline">Edit</span>
               </button>
               <button type="button" data-action="delete" data-id="${escapeHtml(item.id)}" title="Hapus Konten"
-                class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-rose-600/90 hover:bg-rose-500 text-white transition-colors cursor-pointer">
-                <i class="fa-solid fa-trash text-[10px]"></i>
+                class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-rose-300 hover:text-white bg-rose-500/15 hover:bg-rose-600 transition-colors cursor-pointer">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                 <span class="hidden sm:inline">Hapus</span>
               </button>
             </div>
@@ -319,6 +257,7 @@
     }).join('');
 
     tableWrapper.classList.remove('hidden');
+    refreshIcons();
   }
 
   function openPreviewModal(item) {
@@ -337,8 +276,7 @@
       previewOpenFile.classList.add('hidden');
     }
 
-    previewModalType.textContent = item.type || '-';
-    previewModalType.className = `px-2.5 py-0.5 text-xs font-semibold rounded-md border ${getTypeBadgeClass(item.type)}`;
+    previewModalType.textContent = getTypeLabel(item.type);
     previewModalGenre.textContent = item.genre || '-';
     previewModalTitle.textContent = item.title || '-';
     previewModalDesc.textContent = item.description || 'Belum ada deskripsi.';
@@ -422,8 +360,8 @@
 
       setCreateMode();
       const msg = isEditing
-        ? 'Konten berhasil diperbarui & tersinkron ke Beranda.'
-        : 'Konten baru ditambahkan & langsung tampil di Beranda.';
+        ? 'Konten berhasil diperbarui.'
+        : 'Konten baru berhasil ditambahkan.';
       showAlert(studioAlert, msg, 'success');
       showToast(msg, 'success');
       await loadStudioMedia();
@@ -459,23 +397,6 @@
     }
   }
 
-  async function handleLogout(button) {
-    if (button) {
-      button.disabled = true;
-      button.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-[11px]"></i><span>Keluar...</span>';
-    }
-
-    try {
-      await apiFetch('/auth/logout', { method: 'POST' });
-    } catch (err) {
-      console.warn('Logout warning:', err.message);
-    } finally {
-      clearAuthStorage();
-      window.location.href = './login.html';
-    }
-  }
-
-  // Live file preview
   thumbnailInput.addEventListener('change', () => {
     revokeObjectUrl();
     const file = thumbnailInput.files[0];
@@ -522,17 +443,6 @@
   studioSearchInput.addEventListener('input', renderStudioTable);
   studioTypeFilter.addEventListener('change', renderStudioTable);
   refreshBtn.addEventListener('click', loadStudioMedia);
-
-  studioLogoutBtn.addEventListener('click', () => handleLogout(studioLogoutBtn));
-  studioMobileLogoutBtn.addEventListener('click', () => handleLogout(studioMobileLogoutBtn));
-
-  if (studioMobileMenuBtn && studioMobileMenu) {
-    studioMobileMenuBtn.addEventListener('click', () => {
-      studioMobileMenu.classList.toggle('hidden');
-      studioMobileMenuIcon.classList.toggle('fa-bars');
-      studioMobileMenuIcon.classList.toggle('fa-xmark');
-    });
-  }
 
   mediaTableBody.addEventListener('click', (event) => {
     const button = event.target.closest('button[data-action]');

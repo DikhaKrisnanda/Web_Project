@@ -2,35 +2,200 @@
 
 @theme {
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --color-brand-50: #eef2ff;
-  --color-brand-100: #e0e7ff;
-  --color-brand-200: #c7d2fe;
-  --color-brand-400: #818cf8;
-  --color-brand-500: #6366f1;
-  --color-brand-600: #4f46e5;
-  --color-brand-700: #4338ca;
-  --color-accent-cyan: #06b6d4;
-  --color-accent-pink: #ec4899;
-  --color-accent-amber: #f59e0b;
-  --color-dark-base: #0B0F19;
+  --color-accent: #6366f1;
+  --color-accent-hover: #4f46e5;
+  --color-dark-base: #0b0f19;
+  --color-dark-surface: #141926;
   --color-dark-card: #111827;
-  --color-dark-surface: #1A2333;
-  --color-dark-border: #1F293D;
+}
+
+@keyframes bookmarkPop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.32);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeOutCard {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+@keyframes heroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroPosterIn {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes posterFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: translateY(-50%) scale(1);
+  }
+  50% {
+    opacity: 0.72;
+    transform: translateY(-50%) scale(1.06);
+  }
+}
+
+@keyframes backdropDrift {
+  0%, 100% {
+    transform: scale(1.18) translate(0, 0);
+  }
+  50% {
+    transform: scale(1.22) translate(-1%, -0.8%);
+  }
 }
 
 @layer utilities {
-  .gradient-text {
-    background: linear-gradient(135deg, #a5b4fc 0%, #6366f1 50%, #ec4899 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+  .animate-bookmark-pop {
+    animation: bookmarkPop 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
-  .shadow-glow-indigo {
-    box-shadow: 0 0 30px -5px rgba(99, 102, 241, 0.35);
+  .animate-fade-out-card {
+    animation: fadeOutCard 0.25s ease forwards;
   }
-  .shadow-glow-cyan {
-    box-shadow: 0 0 30px -5px rgba(6, 182, 212, 0.35);
+  .bookmark-saved svg {
+    fill: currentColor;
   }
-  .shadow-glow-pink {
-    box-shadow: 0 0 30px -5px rgba(236, 72, 153, 0.35);
+  .btn-bookmark-icon svg {
+    transition: transform 0.2s ease, fill 0.2s ease, color 0.2s ease;
+  }
+  .glass-nav {
+    background-color: rgba(11, 15, 25, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .poster-scrim {
+    background: linear-gradient(
+      to top,
+      rgba(11, 15, 25, 0.96) 0%,
+      rgba(11, 15, 25, 0.68) 38%,
+      rgba(11, 15, 25, 0.12) 68%,
+      rgba(11, 15, 25, 0.32) 100%
+    );
+  }
+  .hero-vignette-x {
+    background: linear-gradient(
+      to right,
+      rgba(11, 15, 25, 0.95) 0%,
+      rgba(11, 15, 25, 0.78) 38%,
+      rgba(11, 15, 25, 0.34) 72%,
+      rgba(11, 15, 25, 0.72) 100%
+    );
+  }
+  .hero-vignette-y {
+    background: linear-gradient(
+      to top,
+      #0b0f19 0%,
+      rgba(11, 15, 25, 0.55) 18%,
+      rgba(11, 15, 25, 0.14) 55%,
+      rgba(11, 15, 25, 0.72) 100%
+    );
+  }
+  .hero-grid-pattern {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 75% 70% at 60% 48%, #000 18%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse 75% 70% at 60% 48%, #000 18%, transparent 80%);
+  }
+  .hero-fade-up {
+    opacity: 0;
+    animation: heroFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .hero-poster-in {
+    opacity: 0;
+    animation: heroPosterIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.18s forwards;
+  }
+  .hero-poster-float {
+    animation: posterFloat 7s ease-in-out infinite;
+    will-change: transform;
+  }
+  .hero-poster-float:hover {
+    animation-play-state: paused;
+  }
+  .hero-glow-pulse {
+    animation: glowPulse 8s ease-in-out infinite;
+  }
+  .hero-backdrop-drift {
+    animation: backdropDrift 18s ease-in-out infinite;
+  }
+  .poster-sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.13) 48%,
+      transparent 66%
+    );
+    transform: translateX(-130%);
+    transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+  }
+  .group:hover .poster-sheen::after {
+    transform: translateX(130%);
+  }
+  .hero-tilt-card {
+    transform-style: preserve-3d;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+    will-change: transform;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-fade-up,
+  .hero-poster-in,
+  .hero-poster-float,
+  .hero-glow-pulse,
+  .hero-backdrop-drift {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .poster-sheen::after {
+    display: none;
   }
 }
